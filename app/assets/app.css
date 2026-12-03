@@ -215,3 +215,11 @@
   .mh-hero p { font-size: var(--text-sm); }
 }
 .mh-hero-phone::after { background: radial-gradient(120% 90% at 0% 100%, color-mix(in oklab, var(--color-accent) 42%, transparent), transparent 55%), linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 95%, transparent) 0%, color-mix(in oklab, var(--color-ink) 82%, transparent) 50%, color-mix(in oklab, var(--color-ink) 45%, transparent) 100%); }  /* a pale photo needs a deeper scrim */
+
+/* ---- motion: one entrance, and the figures grow into place (still under reduced motion, via base.css) ---- */
+@keyframes mh-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes mh-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes mh-draw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+.mh-panel, .mh-tally, .mh-empty, .mh-well { animation: mh-rise var(--dur-long) var(--ease-out) both; }
+.mh-gauge .fill, .mh-bars .f { transform-origin: left center; animation: mh-grow 700ms var(--ease-out) both; animation-delay: 120ms; }
+.mh-graph .hop { stroke-dasharray: 420; animation: mh-draw 900ms var(--ease-out) both; animation-delay: 200ms; }
