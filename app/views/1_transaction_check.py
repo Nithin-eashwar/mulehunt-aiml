@@ -14,11 +14,10 @@ from app import data, style  # noqa: E402
 from app.logic import score_account, transaction_check  # noqa: E402
 from mulehunt.features import FEATURE_DESCRIPTIONS  # noqa: E402
 
-rail, main = style.workbench()
-with rail:
-    style.header("Transaction check",
-                 "A payment takes the higher risk of its sender and receiver. The tick on each bar is the "
-                 "model's flag threshold.")
+rail, main = style.workbench("Transaction check",
+                                "A payment takes the higher risk of its sender and receiver. The tick on each bar is the "
+                                "model's flag threshold.",
+                                "bank")
 g, kind = data.graph()
 risk, risk_src = data.risk()
 bundle = data.bundle()

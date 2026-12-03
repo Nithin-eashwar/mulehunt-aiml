@@ -14,12 +14,11 @@ from app import data, style  # noqa: E402
 from app.logic import game_run  # noqa: E402
 from mulehunt import b_params as P  # noqa: E402
 
-rail, main = style.workbench()
-with rail:
-    style.header("Evasion game",
-                 "Each day the bank commits to a rule, then the fraudster sees it and decides how much to move and "
-                 "in how many parts. Any fixed threshold gets split under; minimax finds the rule that is safest "
-                 "against the best possible reply.")
+rail, main = style.workbench("Evasion game",
+                                "Each day the bank commits to a rule, then the fraudster sees it and decides how much to move and "
+                                "in how many parts. Any fixed threshold gets split under; minimax finds the rule that is safest "
+                                "against the best possible reply.",
+                                "desk")
 fa = data.false_alarms()
 with rail:
     X = st.slider("Money to move", 50_000, 500_000, P.GAME_X, step=10_000, format="Rs %d")
