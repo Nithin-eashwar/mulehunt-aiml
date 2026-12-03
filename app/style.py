@@ -37,8 +37,36 @@ def setup(pages: list, current) -> None:
     st.markdown("<div class='mh-rule'></div>", unsafe_allow_html=True)
 
 
-def workbench():
-    """Ask on the left, answer on the right: a narrow rail for the controls, a wide main for results."""
+# Wikimedia Commons photographs behind each page's banner: (image, focal point, file page for the credit)
+_WM = "https://upload.wikimedia.org/wikipedia/commons/thumb/"
+PHOTOS = {
+    "bank": (_WM + "a/a6/Fragment_of_160_Front_Street_West%2C_Toronto.jpg/1920px-Fragment_of_160_Front_Street_West%2C_Toronto.jpg",
+             "50% 50%", "https://commons.wikimedia.org/wiki/File:Fragment_of_160_Front_Street_West,_Toronto.jpg"),
+    "city": (_WM + "7/77/Midtown_Manhattan_from_Jersey_City_September_2020_HDR.jpg/1920px-Midtown_Manhattan_from_Jersey_City_September_2020_HDR.jpg",
+             "50% 62%", "https://commons.wikimedia.org/wiki/File:Midtown_Manhattan_from_Jersey_City_September_2020_HDR.jpg"),
+    "desk": (_WM + "0/0e/Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg/1920px-Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg",
+             "40% 60%", "https://commons.wikimedia.org/wiki/File:Behringer_X32_Digital_Mixer_in_operation_-_angled_(2017-07-21_17.23.52_@pxhere_174508).jpg"),
+    "phone": (_WM + "a/ac/Woman_sitting_near_the_Cais_das_Colunas_and_using_her_smartphone%2C_Pra%C3%A7a_do_Com%C3%A9rcio%2C_Lisbon%2C_Portugal_julesvernex2.jpg/1920px-Woman_sitting_near_the_Cais_das_Colunas_and_using_her_smartphone%2C_Pra%C3%A7a_do_Com%C3%A9rcio%2C_Lisbon%2C_Portugal_julesvernex2.jpg",
+              "37% 72%", "https://commons.wikimedia.org/wiki/File:Woman_sitting_near_the_Cais_das_Colunas_and_using_her_smartphone,_Pra%C3%A7a_do_Com%C3%A9rcio,_Lisbon,_Portugal_julesvernex2.jpg"),
+}
+
+
+def banner(title: str, lede: str, photo: str) -> None:
+    """The page's title and lede set over a photograph, behind a dark scrim."""
+    img, focus, page = PHOTOS[photo]
+    # Streamlit strips inline styles that hold url(), so the photo goes in a rule keyed to this banner
+    st.markdown(f"<style>.mh-hero-{photo}::before{{background-image:url('{img}');background-position:{focus}}}</style>"
+                f"<section class='mh-hero mh-hero-{photo}'>"
+                f"<h1>{html.escape(title)}</h1><p>{html.escape(lede)}</p>"
+                f"<a class='mh-credit' href='{page}' target='_blank' rel='noopener'>Photo: Wikimedia Commons</a>"
+                "</section>", unsafe_allow_html=True)
+
+
+def workbench(title: str | None = None, lede: str | None = None, photo: str | None = None):
+    """Ask on the left, answer on the right: a narrow rail for the controls, a wide main for results.
+    With a title, the page opens with its photo banner first."""
+    if title:
+        banner(title, lede or "", photo)
     rail, main = st.columns([1.3, 2.7], gap="large")
     return rail.container(key="rail"), main.container(key="main")
 

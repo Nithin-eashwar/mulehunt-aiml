@@ -14,11 +14,10 @@ from app import data, style  # noqa: E402
 from app.logic import ring_of, run_trail, trail_rows, trail_svg  # noqa: E402
 from mulehunt import b_params as P  # noqa: E402
 
-rail, main = style.workbench()
-with rail:
-    style.header("Mule trail explorer",
-                 "Follow stolen money forward from a flagged victim payment. Each hop must happen after the money "
-                 "arrived and within the window, and the search stops at a known cash-out account.")
+rail, main = style.workbench("Mule trail explorer",
+                                "Follow stolen money forward from a flagged victim payment. Each hop must happen after the money "
+                                "arrived and within the window, and the search stops at a known cash-out account.",
+                                "city")
 with main:
     data.data_banner()
 g, kind = data.graph()

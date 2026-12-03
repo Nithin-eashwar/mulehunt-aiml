@@ -18,11 +18,10 @@ from text.anonymise import anonymise  # noqa: E402
 from text.classifier import predict_message  # noqa: E402
 from text.dataset import SAMPLE, load_messages  # noqa: E402
 
-rail, main = style.workbench()
-with rail:
-    style.header("Scam message checker",
-                 "Paste a message a customer received. It is scrubbed of numbers, links and IDs first, then scored "
-                 "by a Naive Bayes model trained on word and character n-grams, so Hinglish spellings still match.")
+rail, main = style.workbench("Scam message checker",
+                                "Paste a message a customer received. It is scrubbed of numbers, links and IDs first, then scored "
+                                "by a Naive Bayes model trained on word and character n-grams, so Hinglish spellings still match.",
+                                "phone")
 art = data.text_model()
 if art is None:
     with main:

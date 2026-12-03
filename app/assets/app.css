@@ -190,3 +190,36 @@
   .mh-bars .t { grid-column: 1 / -1; grid-row: 2; }
   .mh-tally div + div { border-left: 0; }
 }
+
+/* ---- photo banners: each page's title and lede set over a photograph (user's request) ---- */
+.mh-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 240px; margin: 0 0 var(--space-sm);
+  padding: var(--space-xl) var(--space-xl) var(--space-lg); border-radius: 22px; display: flex; flex-direction: column;
+  justify-content: flex-end; gap: var(--space-xs); background: var(--color-ink); box-shadow: var(--shadow-card); }
+.mh-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: var(--img);
+  background-size: cover; background-position: var(--focus, 50% 50%); transform: scale(1.04);
+  animation: mh-hero-in var(--dur-long) var(--ease-out) both; }
+.mh-hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(120% 90% at 0% 100%, color-mix(in oklab, var(--color-accent) 38%, transparent), transparent 55%),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 94%, transparent) 0%, color-mix(in oklab, var(--color-ink) 72%, transparent) 45%, color-mix(in oklab, var(--color-ink) 18%, transparent) 100%); }
+.stApp .mh-hero h1 { color: var(--color-paper-2); font-size: var(--text-3xl); line-height: 1.05; max-width: 26ch; padding: 0; margin: 0; }
+.mh-hero p { color: color-mix(in oklab, var(--color-paper-2) 86%, transparent); font-size: var(--text-md); line-height: 1.55; max-width: 60ch; margin: 0; }
+.mh-credit { position: absolute; top: var(--space-sm); right: var(--space-md); font-size: var(--text-xs);
+  color: color-mix(in oklab, var(--color-paper-2) 78%, transparent) !important; text-decoration: none; }
+.mh-credit:hover { color: var(--color-paper-2); text-decoration: underline; }
+.mh-credit:focus-visible { outline: 2px solid var(--color-paper-2); outline-offset: 2px; }
+@keyframes mh-hero-in { from { opacity: 0; transform: scale(1.1); } to { opacity: 1; transform: scale(1.04); } }
+@media (max-width: 60rem) {
+  .mh-hero { min-height: 200px; padding: var(--space-lg) var(--space-md) var(--space-md); border-radius: var(--radius-card); }
+  .stApp .mh-hero h1 { font-size: var(--text-2xl); }
+  .mh-hero p { font-size: var(--text-sm); }
+}
+.mh-hero-phone::after { background: radial-gradient(120% 90% at 0% 100%, color-mix(in oklab, var(--color-accent) 42%, transparent), transparent 55%), linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 95%, transparent) 0%, color-mix(in oklab, var(--color-ink) 82%, transparent) 50%, color-mix(in oklab, var(--color-ink) 45%, transparent) 100%); }  /* a pale photo needs a deeper scrim */
+
+/* ---- motion: one entrance, and the figures grow into place (still under reduced motion, via base.css) ---- */
+@keyframes mh-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes mh-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes mh-draw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+.mh-panel, .mh-tally, .mh-empty, .mh-well { animation: mh-rise var(--dur-long) var(--ease-out) both; }
+.mh-gauge .fill, .mh-bars .f { transform-origin: left center; animation: mh-grow 700ms var(--ease-out) both; animation-delay: 120ms; }
+.mh-graph .hop { stroke-dasharray: 420; animation: mh-draw 900ms var(--ease-out) both; animation-delay: 200ms; }
